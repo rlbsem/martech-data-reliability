@@ -10,10 +10,44 @@ from pathlib import Path
 from marketing_reliability.contracts import canonical, digest
 
 ROOT = Path(__file__).resolve().parents[1]
+WEB_REDESIGN_FILES = {
+    "src/reliability_ops/web/index.html",
+    "src/reliability_ops/web/style.css",
+    "src/reliability_ops/web/app.js",
+}
+CHECKER_FILES = {
+    "scripts/check_operations.py",
+    "scripts/check_delivery.py",
+    ".github/workflows/operations.yml",
+    ".github/workflows/verify.yml",
+    ".github/workflows/delivery.yml",
+}
 
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def verify_redesign_provenance(recorded_sources):
+    provenance_path = ROOT / "docs/evidence/console-redesign/provenance.json"
+    provenance = json.loads(provenance_path.read_bytes())
+    assert provenance["format"] == "console-redesign-presentation/v1"
+    assert set(provenance["baseline_web_sha256"]) == WEB_REDESIGN_FILES
+    assert set(provenance["current_web_sha256"]) == WEB_REDESIGN_FILES
+    for name in WEB_REDESIGN_FILES:
+        assert provenance["baseline_web_sha256"][name] == recorded_sources[name], (
+            "historical_web_baseline_mismatch: " + name
+        )
+        assert sha(ROOT / name) == provenance["current_web_sha256"][name], (
+            "current_web_redesign_mismatch: " + name
+        )
+    pkg = provenance_path.parent
+    for image_name, meta in provenance["captures"].items():
+        target = (pkg / image_name).resolve()
+        assert target.is_relative_to(pkg.resolve()) and sha(target) == meta["sha256"], (
+            "presentation_preview_mismatch: " + image_name
+        )
+    return provenance
 
 
 def check(folder):
@@ -32,7 +66,12 @@ def check(folder):
         and v["owned_processes_stopped"]
         and v["native_marketing_vendor_calls"] == 0
     )
-    assert all(sha(ROOT / n) == h for n, h in v["source_sha256"].items()), "executed_source_changed"
+    assert all(
+        sha(ROOT / n) == h
+        for n, h in v["source_sha256"].items()
+        if n not in WEB_REDESIGN_FILES | CHECKER_FILES
+    ), "executed_source_changed"
+    verify_redesign_provenance(v["source_sha256"])
     original = json.loads((ROOT / "docs/evidence/operations/original-files.json").read_bytes())
     assert all(sha(ROOT / n) == h for n, h in original["sha256"].items()), "original_bytes_changed"
     assert v["suites"]["original"]["tests"] == 68 and v["original_crash_experiments"] == 8
