@@ -13,7 +13,15 @@ This extension runs the existing data application through isolated delivery and 
 
 The financial outputs remain **USD $410 reported spend, six observed conversions and USD $1,150 reported closed-won value**. Independent raw-source arithmetic agrees with SQL. CRM value is neither cash nor recognized revenue; no commercial outcome is claimed.
 
-## Genuine browser captures
+## Current console presentation
+
+![Modernized Operations Console — Ready State](../console-redesign/after-readiness-ready-1440.png)
+
+![Modernized Operations Console — Source Outage Degraded Readiness](../console-redesign/after-readiness-outage-1440.png)
+
+*Current presentation captures of the modernized read-only operations console under verified ready and source-outage fixture states ([full before/after gallery & provenance](../console-redesign/README.md)): [Overview](../console-redesign/after-overview-1440.png) · [Candidate Variance](../console-redesign/after-candidates-variance-1440.png) · [Mobile Outage 390px](../console-redesign/after-mobile-readiness-outage-390.png) · [Mobile Overview 390px](../console-redesign/after-mobile-overview-390.png) · [Mobile 320px](../console-redesign/after-mobile-overview-320.png).*
+
+## Historical delivery acceptance captures (preserved byte-for-byte — run01)
 
 [Desktop readiness](run01/operations-ready-1440.png) · [Mobile readiness](run01/operations-ready-390.png) · [320px readiness](run01/operations-ready-320.png) · [Desktop outage](run01/operations-source-outage-1440.png) · [Mobile outage](run01/operations-source-outage-390.png) · [320px outage](run01/operations-source-outage-320.png).
 
