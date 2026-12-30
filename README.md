@@ -69,7 +69,9 @@ An additive operating layer connects three separately persisted synthetic HTTP s
 
 The read-only **Data Reliability Operations Console** inspects source status, quarantine, candidate-versus-published values, exact raw lineage and recovery. Failed candidates preserve the last verified report. [Architecture, contracts and reproduction](docs/reliability-operations.md).
 
-![Actual Data Reliability Operations Console](docs/evidence/operations/run02/browser/operations-desktop.png)
+![Modernized Data Reliability Operations Console — Precision Ledger](docs/evidence/console-redesign/after-overview-1440.png)
+
+*Fresh presentation capture of the modernized operations console ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [run02 operations screenshot](docs/evidence/operations/run02/browser/operations-desktop.png).*
 
 [Executed operating evidence, independent reconciliation and screenshots](docs/evidence/operations/README.md). The preserved operating capture records **68 original + 33 operating/contract tests**, 30 HTTP scenario assertions, 73 browser assertions and ten automated accessibility states. Scenario assertions also run inside a regression test; these counts are different checks, not independent test totals.
 
@@ -87,7 +89,9 @@ The isolated application now distinguishes a responding process from an independ
 - Separate liveness/readiness endpoints, structured request identifiers without request contents, and an inspectable **Operational readiness** view.
 - Quiescent publication backup, verified isolated restore, corruption holds and rejection when independent sources have advanced. No browser mutation or automatic worker resumption.
 
-![Actual operational readiness view from the running application](docs/evidence/delivery/run01/operations-ready-1440.png)
+![Modernized operational readiness view from the running application](docs/evidence/console-redesign/after-readiness-ready-1440.png)
+
+*Fresh presentation capture of the modernized readiness view ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [run01 readiness screenshot](docs/evidence/delivery/run01/operations-ready-1440.png).*
 
 [Architecture and security boundaries](docs/operational-delivery.md) · [Deployment and recovery runbook](docs/deployment-runbook.md) · [Executed acceptance, failures and limitations](docs/evidence/delivery/README.md).
 

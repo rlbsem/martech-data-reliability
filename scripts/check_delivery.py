@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 
+from check_operations import CHECKER_FILES, WEB_REDESIGN_FILES, verify_redesign_provenance
 from verify_operations import ROOT, sources
 
 
@@ -30,7 +31,15 @@ def check():
         assert (out / name).resolve().is_relative_to(out.resolve())
         assert hashlib.sha256((out / name).read_bytes()).hexdigest() == sha
     report = json.loads((out / "verification.json").read_bytes())
-    assert report["status"] == "passed" and report["source_sha256"] == sources()
+    current_sources = sources()
+    assert report["status"] == "passed"
+    assert set(report["source_sha256"]) == set(current_sources), "source_inventory_changed"
+    assert all(
+        current_sources[n] == h
+        for n, h in report["source_sha256"].items()
+        if n not in WEB_REDESIGN_FILES | CHECKER_FILES
+    ), "executed_source_changed"
+    verify_redesign_provenance(report["source_sha256"])
     assert all(c["passed"] and c["expected"] == c["observed"] for c in report["checks"])
     required = {
         "verified_readiness",
