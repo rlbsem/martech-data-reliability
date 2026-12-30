@@ -8,7 +8,7 @@ jobs:
   service-acceptance:
     strategy:
       fail-fast: false
-      matrix: {os: [ubuntu-latest, windows-latest]}
+      matrix: {os: [ubuntu-24.04, windows-latest]}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env: {PYTHONUTF8: '1'}
@@ -27,7 +27,7 @@ jobs:
           name: delivery-${{ matrix.os }}
           path: work/delivery-evidence/
   containers:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       COMPOSE_PROJECT_NAME: delivery-${{ github.run_id }}-${{ github.run_attempt }}

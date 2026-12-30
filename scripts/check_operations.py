@@ -18,6 +18,9 @@ WEB_REDESIGN_FILES = {
 CHECKER_FILES = {
     "scripts/check_operations.py",
     "scripts/check_delivery.py",
+    ".github/workflows/operations.yml",
+    ".github/workflows/verify.yml",
+    ".github/workflows/delivery.yml",
 }
 
 

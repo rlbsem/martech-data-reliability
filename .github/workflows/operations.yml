@@ -8,7 +8,7 @@ jobs:
   native:
     strategy:
       fail-fast: false
-      matrix: {os: [ubuntu-latest, windows-latest]}
+      matrix: {os: [ubuntu-24.04, windows-latest]}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env: {PYTHONUTF8: '1'}
@@ -28,7 +28,7 @@ jobs:
           name: operations-${{ matrix.os }}
           path: work/native-evidence/
   compose:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       COMPOSE_PROJECT_NAME: reliability-${{ github.run_id }}-${{ github.run_attempt }}
