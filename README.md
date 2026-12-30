@@ -73,7 +73,7 @@ The read-only **Data Reliability Operations Console** inspects source status, qu
 
 *Fresh presentation capture of the modernized operations console ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [run02 operations screenshot](docs/evidence/operations/run02/browser/operations-desktop.png).*
 
-[Executed operating evidence, independent reconciliation and screenshots](docs/evidence/operations/README.md). The preserved operating capture records **68 original + 33 operating/contract tests**, 30 HTTP scenario assertions, 73 browser assertions and ten automated accessibility states. Scenario assertions also run inside a regression test; these counts are different checks, not independent test totals.
+[Current multi-source console presentation & reconciled summary](docs/evidence/operations-presentation.md) · [Preserved historical operating evidence (`run02`, protected record)](docs/evidence/operations/README.md). The preserved operating capture records **68 original + 33 operating/contract tests**, 30 HTTP scenario assertions, 73 browser assertions and ten automated accessibility states. Scenario assertions also run inside a regression test; these counts are different checks, not independent test totals.
 
 ```bash
 docker compose up --build
